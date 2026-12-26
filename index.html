@@ -233,7 +233,7 @@ var PAY={1:"https://payhip.com/b/etgHK",2:"https://payhip.com/b/um6Ef",3:"https:
 var AFF={tray:"",lunchbox:"",scissors:"",dots:""};
 function go(u){try{var a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.style.display="none";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}catch(e){location.href=u}}
 function aff(k){if(!AFF[k]){toast("Product link not added yet");return}go(AFF[k])}
-function buy(k){if(PURCHASES_PAUSED){toast("Purchases are temporarily unavailable. Please check back soon.");return}var b=typeof k=="number"?find(k):null,u=PAY[k]||(b&&b.u);if(!u){toast("Coming soon. Please check back shortly.");return}go(u)}
+function buy(k){if(PURCHASES_PAUSED){toast("Purchases are temporarily unavailable. Please check back soon.");return}var b=typeof k=="number"?find(k):null,u=PAY[k]||(b&&b.u);if(!u){toast("Coming soon. Please check back shortly.");return}location.href=u}
 function needSignIn(){var u=null;try{u=localStorage.getItem("aar_user")}catch(x){}return !u}
 var q="",cart=[],filter="all",$=function(i){return document.getElementById(i)};
 function money(n){return "₹"+(n%1?n.toFixed(2):n)}
